@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="et">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Astra-9 Pythoni Missioon</title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Python-õppemäng</p>
+          <h1>Astra-9 missioon</h1>
+        </div>
+        <div class="stats" aria-label="Mängija edenemine">
+          <div class="stat">
+            <span class="stat-label">Teema</span>
+            <strong id="levelCounter">1/8</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Ülesanne</span>
+            <strong id="taskCounter">1/10</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">XP</span>
+            <strong id="xpCounter">0</strong>
+          </div>
+          <div class="progress-wrap" aria-label="Missiooni progress">
+            <span class="stat-label">Progress</span>
+            <div class="progress-track">
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="game-layout">
+        <section class="panel mission-panel" aria-labelledby="missionTitle">
+          <div class="level-tag" id="topicLabel">print()</div>
+          <h2 id="missionTitle">Missioon laadib</h2>
+          <p id="missionStory" class="story"></p>
+
+          <div class="brief-block">
+            <h3>Siht</h3>
+            <p id="missionGoal"></p>
+          </div>
+
+          <div class="brief-block">
+            <h3>Kontroll</h3>
+            <p id="missionCheck"></p>
+          </div>
+
+          <div class="brief-block">
+            <h3>Testandmed</h3>
+            <p id="taskInputs">Test-sisend puudub.</p>
+          </div>
+
+          <div class="brief-block">
+            <h3>Teema rada</h3>
+            <div id="taskTrail" class="task-trail" aria-label="Teema ülesannete edenemine"></div>
+          </div>
+
+          <div class="hint-box" aria-live="polite">
+            <div class="hint-header">
+              <h3>Vihje</h3>
+              <span id="hintStep">0/3</span>
+            </div>
+            <p id="hintText">Vajuta Hint, kui vajad väikest tõuget.</p>
+          </div>
+
+          <div class="achievements">
+            <h3>Saavutused</h3>
+            <div id="achievementList" class="achievement-list"></div>
+          </div>
+        </section>
+
+        <section class="panel editor-panel" aria-labelledby="editorTitle">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Kooditerminal</p>
+              <h2 id="editorTitle">Kirjuta Pythonit</h2>
+            </div>
+            <span id="runtimeStatus" class="runtime-status">Skulpt valmis</span>
+          </div>
+
+          <label class="sr-only" for="codeEditor">Pythoni kood</label>
+          <textarea id="codeEditor" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+
+          <div class="toolbar" aria-label="Koodi tööriistad">
+            <button id="runButton" class="button primary" type="button">Run</button>
+            <button id="resetButton" class="button" type="button">Reset</button>
+            <button id="hintButton" class="button" type="button">Hint</button>
+            <button id="nextButton" class="button success" type="button" disabled>Next</button>
+          </div>
+
+          <div id="feedback" class="feedback neutral" aria-live="polite">
+            Käivita kood, et missioon proovile panna.
+          </div>
+        </section>
+
+        <section class="panel world-panel" aria-labelledby="worldTitle">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Astra-9 kaart</p>
+              <h2 id="worldTitle">Orbiidijaam</h2>
+            </div>
+            <span id="worldState" class="runtime-status">ootel</span>
+          </div>
+
+          <div class="space-map" aria-label="Visuaalne missioonikaart">
+            <div class="star-field">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div id="routePath" class="route-path"></div>
+            <div id="rocket" class="rocket" aria-hidden="true">
+              <div class="rocket-nose"></div>
+              <div class="rocket-body"></div>
+              <div class="rocket-window"></div>
+              <div class="rocket-flame"></div>
+            </div>
+            <div id="worldNodes" class="world-nodes"></div>
+          </div>
+
+          <div class="console-wrap">
+            <div class="console-header">
+              <span>Väljund</span>
+              <button id="clearConsoleButton" class="text-button" type="button">Tühjenda</button>
+            </div>
+            <pre id="consoleOutput" class="console-output">print() väljund ilmub siia.</pre>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="assets/vendor/skulpt/skulpt.min.js"></script>
+    <script src="assets/vendor/skulpt/skulpt-stdlib.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/pythonRunner.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
